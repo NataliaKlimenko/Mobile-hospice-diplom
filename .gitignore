@@ -51,4 +51,4 @@ captures/
 
 ### Allure ###
 allure-report/
-allure-results/
+allure-results/.DS_Store

@@ -34,8 +34,8 @@ public class MainPage extends BasePage {
     }
 
     public MainPage openNewsList() {
-        openMainMenu();
-        onView(withId(R.id.menu_item_news)).perform(click());
+        onView(withId(R.id.main_menu_image_button)).perform(click());
+        onView(withText("News")).inRoot(isPlatformPopup()).perform(click());
         return this;
     }
 

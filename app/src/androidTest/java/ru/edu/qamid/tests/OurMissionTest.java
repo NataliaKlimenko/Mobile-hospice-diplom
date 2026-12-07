@@ -1,10 +1,7 @@
 package ru.edu.qamid.tests;
 
 import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.assertion.ViewAssertions.matches;
-import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.isRoot;
-import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.filters.LargeTest;
 import org.junit.After;
@@ -57,8 +54,9 @@ public class OurMissionTest {
     @Severity(SeverityLevel.NORMAL)
     @Description("TC18: Отображение списка цитат в разделе 'Наша миссия'")
     public void tc18_quotesListDisplayed() {
-        missionSteps.openMissionScreen();
-        onView(withId(R.id.our_mission_item_list_recycler_view)).check(matches(isDisplayed()));
+        missionSteps
+                .openMissionScreen()
+                .checkListDisplayed();
     }
 
     @Test
@@ -66,9 +64,10 @@ public class OurMissionTest {
     @Severity(SeverityLevel.MINOR)
     @Description("TC19: Разворачивание цитаты по клику")
     public void tc19_expandQuote() {
-        missionSteps.openMissionScreen();
-        onView(isRoot()).perform(WaitUtils.waitUntilShown(R.id.our_mission_item_list_recycler_view, 10000));
-        missionSteps.clickFirstQuote();
-        onView(withId(R.id.our_mission_item_list_recycler_view)).check(matches(isDisplayed()));
+        missionSteps
+                .openMissionScreen()
+                .checkListDisplayed()
+                .clickFirstQuote()
+                .checkListDisplayed();
     }
 }

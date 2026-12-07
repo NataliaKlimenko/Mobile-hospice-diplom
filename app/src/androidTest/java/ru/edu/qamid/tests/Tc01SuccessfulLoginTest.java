@@ -1,10 +1,8 @@
 package ru.edu.qamid.tests;
 
 import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.assertion.ViewAssertions.matches;
-import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.isRoot;
-import static androidx.test.espresso.matcher.ViewMatchers.withId;
+
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.filters.LargeTest;
 import org.junit.After;
@@ -52,8 +50,7 @@ public class Tc01SuccessfulLoginTest {
         new LoginPage()
                 .enterLogin("login2")
                 .enterPassword("password2")
-                .tapSignIn();
-        onView(isRoot()).perform(WaitUtils.waitUntilShown(R.id.main_menu_image_button, 10000));
-        onView(withId(R.id.main_menu_image_button)).check(matches(isDisplayed()));
+                .tapSignIn()
+                .checkMainScreenDisplayed();
     }
 }

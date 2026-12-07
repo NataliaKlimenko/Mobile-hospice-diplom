@@ -51,7 +51,6 @@ public class Tc03EmptyFieldsTest {
     public void tc03_emptyFieldsLogin() {
         new LoginPage().tapSignIn();
 
-        // Проверяем, что мы остались на экране авторизации (поля видны)
         onView(withId(R.id.login_edit_text)).check(matches(isDisplayed()));
     }
 }

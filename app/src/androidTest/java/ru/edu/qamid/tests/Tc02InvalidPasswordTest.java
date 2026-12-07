@@ -1,10 +1,8 @@
 package ru.edu.qamid.tests;
 
 import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.assertion.ViewAssertions.matches;
-import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.isRoot;
-import static androidx.test.espresso.matcher.ViewMatchers.withId;
+
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.filters.LargeTest;
 import org.junit.After;
@@ -52,9 +50,7 @@ public class Tc02InvalidPasswordTest {
         new LoginPage()
                 .enterLogin("login2")
                 .enterPassword("qwertyuiop[")
-                .tapSignIn();
-
-        // Проверяем, что мы остались на экране авторизации (поля видны)
-        onView(withId(R.id.login_edit_text)).check(matches(isDisplayed()));
+                .tapSignIn()
+                .checkLoginScreenDisplayed();
     }
 }

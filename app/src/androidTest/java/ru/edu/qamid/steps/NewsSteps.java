@@ -23,6 +23,10 @@ public class NewsSteps {
         newsPage.selectCategory(index);
         return this;
     }
+    @Step("Проверить, что список новостей не пуст")
+    public void checkNewsListIsNotEmpty() {
+        newsPage.checkNewsListIsNotEmpty();
+    }
 
     @Step("Выбрать дату публикации (сегодня)")
     public NewsSteps pickDateToday() {
@@ -51,6 +55,5 @@ public class NewsSteps {
         newsPage.fillTitle(title);
         return this;
     }
-
 
 }

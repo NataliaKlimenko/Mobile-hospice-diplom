@@ -2,8 +2,13 @@ package ru.edu.qamid.pages;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.contrib.RecyclerViewActions.actionOnItemAtPosition;
+import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
+import static androidx.test.espresso.matcher.ViewMatchers.isRoot;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
+
+import static ru.edu.qamid.utils.WaitUtils.waitUntilShown;
 
 import ru.edu.qamid.R;
 
@@ -15,6 +20,11 @@ public class OurMissionPage extends BasePage {
 
     public OurMissionPage openMissionScreen() {
         clickOn(OUR_MISSION_BUTTON);
+        return this;
+    }
+    public OurMissionPage checkListDisplayed() {
+        onView(isRoot()).perform(waitUntilShown(RECYCLER_VIEW, 10000));
+        onView(withId(RECYCLER_VIEW)).check(matches(isDisplayed()));
         return this;
     }
     public OurMissionPage clickFirstQuote() {

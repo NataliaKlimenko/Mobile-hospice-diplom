@@ -1,13 +1,7 @@
 package ru.edu.qamid.tests;
 
 import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.assertion.ViewAssertions.matches;
-import static androidx.test.espresso.matcher.RootMatchers.isPlatformPopup;
-import static androidx.test.espresso.matcher.ViewMatchers.hasMinimumChildCount;
 import static androidx.test.espresso.matcher.ViewMatchers.isRoot;
-import static androidx.test.espresso.matcher.ViewMatchers.withId;
-import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.filters.LargeTest;
 import org.junit.After;
@@ -39,14 +33,18 @@ public class NewsTest {
     public void setUp() {
         scenario = ActivityScenario.launch(AppActivity.class);
         onView(isRoot()).perform(WaitUtils.waitUntilShown(R.id.enter_button, 10000));
+
+
         new LoginPage()
                 .enterLogin("login2")
                 .enterPassword("password2")
                 .tapSignIn();
+
         onView(isRoot()).perform(WaitUtils.waitUntilShown(R.id.main_menu_image_button, 10000));
 
-        onView(withId(R.id.main_menu_image_button)).perform(click());
-        onView(withText("News")).inRoot(isPlatformPopup()).perform(click());
+
+        new MainPage().openNewsList();
+
         onView(isRoot()).perform(WaitUtils.waitUntilShown(R.id.news_edit_button, 10000));
 
         newsSteps = new NewsSteps();
@@ -77,7 +75,7 @@ public class NewsTest {
                 .fillDescription("Описание тестовой новости")
                 .saveNews();
 
-        onView(isRoot()).perform(WaitUtils.waitUntilShown(R.id.news_list_recycler_view, 10000));
-        onView(withId(R.id.news_list_recycler_view)).check(matches(hasMinimumChildCount(1)));
+
+        newsSteps.checkNewsListIsNotEmpty();
     }
 }

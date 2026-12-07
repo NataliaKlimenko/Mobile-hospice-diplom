@@ -26,6 +26,7 @@ local.properties
 captures/
 .externalNativeBuild
 .cxx
+profileInstalled
 
 ### NetBeans ###
 /nbproject/private/
@@ -51,4 +52,5 @@ captures/
 
 ### Allure ###
 allure-report/
-allure-results/.DS_Store
+allure-results/
+.DS_Store

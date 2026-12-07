@@ -19,20 +19,43 @@ public class LoginSteps {
     private final LoginPage loginPage = new LoginPage();
     private final Activity activity;
 
-    public LoginSteps(Activity activity) { this.activity = activity; }
+    public LoginSteps(Activity activity) {
+        this.activity = activity;
+    }
 
     @Step("Ввести логин: {login}")
-    public LoginSteps enterLogin(String login) { loginPage.enterLogin(login); return this; }
+    public LoginSteps enterLogin(String login) {
+        loginPage.enterLogin(login);
+        return this;
+    }
 
     @Step("Ввести пароль")
-    public LoginSteps enterPassword(String password) { loginPage.enterPassword(password); return this; }
+    public LoginSteps enterPassword(String password) {
+        loginPage.enterPassword(password);
+        return this;
+    }
 
     @Step("Нажать SIGN IN")
-    public LoginSteps tapSignIn() { loginPage.tapSignIn(); return this; }
+    public LoginSteps tapSignIn() {
+        loginPage.tapSignIn();
+        return this;
+    }
 
     @Step("Дождаться окончания загрузки авторизации")
     public LoginSteps waitLoadingFinished() {
         onView(isRoot()).perform(WaitUtils.waitUntilHidden(R.id.enter_button_progress, 5000));
+        return this;
+    }
+
+    @Step("Проверить, что открыт главный экран")
+    public LoginSteps checkMainScreen() {
+        loginPage.checkMainScreenDisplayed();
+        return this;
+    }
+
+    @Step("Проверить, что открыт экран авторизации")
+    public LoginSteps checkLoginScreen() {
+        loginPage.checkLoginScreenDisplayed();
         return this;
     }
 
@@ -41,13 +64,6 @@ public class LoginSteps {
         View decorView = activity.getWindow().getDecorView();
         onView(withText(text))
                 .inRoot(withDecorView(not(decorView)))
-                .check(matches(isDisplayed()));
-        return this;
-    }
-
-    @Step("Проверить, что открыт главный экран")
-    public LoginSteps checkMainScreen() {
-        onView(androidx.test.espresso.matcher.ViewMatchers.withId(R.id.main_menu_image_button))
                 .check(matches(isDisplayed()));
         return this;
     }

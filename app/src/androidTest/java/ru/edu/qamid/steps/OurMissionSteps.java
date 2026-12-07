@@ -11,6 +11,11 @@ public class OurMissionSteps {
         ourMissionPage.openMissionScreen();
         return this;
     }
+    @Step("Проверить, что список цитат отображается")
+    public OurMissionSteps checkListDisplayed() {
+        ourMissionPage.checkListDisplayed();
+        return this;
+    }
 
     @Step("Кликнуть по первой цитате в списке")
     public OurMissionSteps clickFirstQuote() {

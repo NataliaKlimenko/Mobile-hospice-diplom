@@ -4,11 +4,16 @@ import static androidx.test.espresso.Espresso.onData;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.scrollTo;
+import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.RootMatchers.isPlatformPopup;
+import static androidx.test.espresso.matcher.ViewMatchers.hasMinimumChildCount;
 import static androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA;
+import static androidx.test.espresso.matcher.ViewMatchers.isRoot;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static org.hamcrest.Matchers.allOf;
 import static org.hamcrest.Matchers.anything;
+import static ru.edu.qamid.utils.WaitUtils.waitUntilShown;
+
 import ru.edu.qamid.R;
 
 public class NewsPage extends BasePage {
@@ -41,7 +46,7 @@ public class NewsPage extends BasePage {
         )).perform(click());
 
         onData(anything())
-                .inRoot(isPlatformPopup()) // <-- Указываем, что список в Popup
+                .inRoot(isPlatformPopup())
                 .atPosition(index)
                 .perform(click());
 
@@ -68,11 +73,14 @@ public class NewsPage extends BasePage {
         typeText(TITLE_FIELD, title);
         return this;
     }
+    public void checkNewsListIsNotEmpty() {
+        onView(isRoot()).perform(waitUntilShown(R.id.news_list_recycler_view, 10000));
+        onView(withId(R.id.news_list_recycler_view))
+                .check(matches(hasMinimumChildCount(1)));
+    }
 
     public void saveNews() {
         onView(withId(SAVE_BUTTON)).perform(scrollTo(), click());
     }
-
-
 
 }

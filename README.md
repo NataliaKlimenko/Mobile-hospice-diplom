@@ -39,7 +39,7 @@ allure serve allure-results
 - `pages/`- Page Object классы (Login Page, MainPage, NewsPage, OurMissionPage).
 - `steps/`- Шаги для Allure (LoginSteps, NewsSteps, OurMissionSteps).
 - `tests/`- Тестовые классы (Tc01SuccessfulLoginTest, Tc02InvalidPasswordTest, Tc03EmptyFieldsTest, NewsTest, OurMissionTest, LogoutTest).
-- `utils/`- Вспомогательные классы (константы для ожидания загрузки : WaitUtils, ToastMatcher).
+- `utils/`- Вспомогательные классы (константы для ожидания загрузки : WaitUtils).
 - `allure-results.zip` - Архив с результатом прогона тестов.
   
 ## Покрытые тест-кейсы

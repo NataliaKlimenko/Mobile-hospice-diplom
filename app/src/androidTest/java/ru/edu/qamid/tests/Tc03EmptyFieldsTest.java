@@ -1,10 +1,7 @@
 package ru.edu.qamid.tests;
 
 import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.assertion.ViewAssertions.matches;
-import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.isRoot;
-import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.filters.LargeTest;
 import org.junit.After;
@@ -49,8 +46,8 @@ public class Tc03EmptyFieldsTest {
     @Severity(SeverityLevel.NORMAL)
     @Description("TC03: Вход с пустыми полями не выполняется, остаемся на экране авторизации")
     public void tc03_emptyFieldsLogin() {
-        new LoginPage().tapSignIn();
-
-        onView(withId(R.id.login_edit_text)).check(matches(isDisplayed()));
+        new LoginPage()
+                .tapSignIn()
+                .checkLoginScreenDisplayed();
     }
 }
